@@ -72,9 +72,9 @@ export default function CheckoutPage() {
     company_name: '',
     phone:        '',
     email:        '',
-    delivery_type: 'delivery', // 'delivery' | 'pickup' | 'custom_calc'
+    delivery_type: 'delivery', // 'delivery' | 'pickup'
     address:      '',
-    payment_method: 'invoice', // 'invoice' | 'sbp'
+    payment_method: 'invoice', // 'invoice'
     comment:      '',
   })
 
@@ -411,7 +411,7 @@ export default function CheckoutPage() {
                   </div>
 
                   {/* Карточки-переключатели delivery_type */}
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 mb-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 mb-4">
                     
                     {/* Вариант 1: Доставка ТК / курьером */}
                     <label
@@ -509,54 +509,6 @@ export default function CheckoutPage() {
                       </div>
                     </label>
 
-                    {/* Вариант 3: Индивидуальный расчет */}
-                    <label
-                      className={`p-3.5 sm:p-4 rounded-xl border-2 flex items-center sm:flex-col sm:items-start justify-between cursor-pointer transition-all ${
-                        form.delivery_type === 'custom_calc'
-                          ? 'border-[#C59B6D] bg-[#FAF5EF] shadow-xs ring-1 ring-[#C59B6D]/30'
-                          : 'border-slate-200 hover:border-slate-300 bg-white'
-                      }`}
-                    >
-                      <input
-                        type="radio"
-                        name="delivery_type"
-                        value="custom_calc"
-                        checked={form.delivery_type === 'custom_calc'}
-                        onChange={handleChange}
-                        className="sr-only"
-                      />
-                      <div className="flex items-center gap-3 sm:w-full sm:justify-between sm:mb-2.5">
-                        <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors ${
-                          form.delivery_type === 'custom_calc' ? 'bg-[#C59B6D]/15 text-[#C59B6D]' : 'bg-slate-100 text-slate-500'
-                        }`}>
-                          <CalcIcon className="w-4 h-4" />
-                        </div>
-                        <div className="sm:hidden flex-1 min-w-0">
-                          <div className="font-heading font-bold text-xs text-[#162330]">
-                            Индивидуальный расчёт
-                          </div>
-                          <div className="text-[11px] text-slate-500 leading-tight">
-                            Подбор попутной машины или сборного груза
-                          </div>
-                        </div>
-                        <div className="flex-shrink-0">
-                          {form.delivery_type === 'custom_calc' ? (
-                            <CheckCircleIcon className="w-4 h-4 text-[#C59B6D]" />
-                          ) : (
-                            <div className="w-4 h-4 rounded-full border border-slate-300 sm:hidden" />
-                          )}
-                        </div>
-                      </div>
-                      <div className="hidden sm:block">
-                        <div className="font-heading font-bold text-xs text-[#162330]">
-                          Индивидуальный расчёт
-                        </div>
-                        <div className="text-[11px] text-slate-500 mt-1 leading-tight">
-                          Подбор выгодной попутной машины или сборного груза
-                        </div>
-                      </div>
-                    </label>
-
                   </div>
 
                   {/* Поле адреса */}
@@ -598,27 +550,18 @@ export default function CheckoutPage() {
                     </h2>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 mb-5">
+                  <div className="mb-5">
                     
                     {/* Оплата по счёту */}
-                    <label
-                      className={`p-3.5 sm:p-4 rounded-xl border-2 flex items-center sm:items-start gap-3 cursor-pointer transition-all ${
-                        form.payment_method === 'invoice'
-                          ? 'border-[#C59B6D] bg-[#FAF5EF] shadow-xs ring-1 ring-[#C59B6D]/30'
-                          : 'border-slate-200 hover:border-slate-300 bg-white'
-                      }`}
+                    <div
+                      className="p-3.5 sm:p-4 rounded-xl border-2 border-[#C59B6D] bg-[#FAF5EF] shadow-xs ring-1 ring-[#C59B6D]/30 flex items-center sm:items-start gap-3 transition-all"
                     >
                       <input
-                        type="radio"
+                        type="hidden"
                         name="payment_method"
                         value="invoice"
-                        checked={form.payment_method === 'invoice'}
-                        onChange={handleChange}
-                        className="sr-only"
                       />
-                      <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors ${
-                        form.payment_method === 'invoice' ? 'bg-[#C59B6D]/15 text-[#C59B6D]' : 'bg-slate-100 text-slate-500'
-                      }`}>
+                      <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 bg-[#C59B6D]/15 text-[#C59B6D]">
                         <InvoiceIcon className="w-4 h-4" />
                       </div>
                       <div className="flex-1 min-w-0">
@@ -626,55 +569,13 @@ export default function CheckoutPage() {
                           Безналичный расчёт по счёту
                         </div>
                         <div className="text-[11px] text-slate-500 mt-0.5 leading-snug">
-                          Для юрлиц и ИП с предоставлением УПД
+                          Для юридических лиц и ИП с предоставлением УПД (с НДС или без НДС)
                         </div>
                       </div>
                       <div className="flex-shrink-0">
-                        {form.payment_method === 'invoice' ? (
-                          <CheckCircleIcon className="w-4 h-4 text-[#C59B6D]" />
-                        ) : (
-                          <div className="w-4 h-4 rounded-full border border-slate-300" />
-                        )}
+                        <CheckCircleIcon className="w-4 h-4 text-[#C59B6D]" />
                       </div>
-                    </label>
-
-                    {/* Оплата по реквизитам / СБП */}
-                    <label
-                      className={`p-3.5 sm:p-4 rounded-xl border-2 flex items-center sm:items-start gap-3 cursor-pointer transition-all ${
-                        form.payment_method === 'sbp'
-                          ? 'border-[#C59B6D] bg-[#FAF5EF] shadow-xs ring-1 ring-[#C59B6D]/30'
-                          : 'border-slate-200 hover:border-slate-300 bg-white'
-                      }`}
-                    >
-                      <input
-                        type="radio"
-                        name="payment_method"
-                        value="sbp"
-                        checked={form.payment_method === 'sbp'}
-                        onChange={handleChange}
-                        className="sr-only"
-                      />
-                      <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors ${
-                        form.payment_method === 'sbp' ? 'bg-[#C59B6D]/15 text-[#C59B6D]' : 'bg-slate-100 text-slate-500'
-                      }`}>
-                        <SbpIcon className="w-4 h-4" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="font-heading font-bold text-xs sm:text-sm text-[#162330]">
-                          Реквизиты / QR-код СБП
-                        </div>
-                        <div className="text-[11px] text-slate-500 mt-0.5 leading-snug">
-                          Быстрая оплата после согласования с менеджером
-                        </div>
-                      </div>
-                      <div className="flex-shrink-0">
-                        {form.payment_method === 'sbp' ? (
-                          <CheckCircleIcon className="w-4 h-4 text-[#C59B6D]" />
-                        ) : (
-                          <div className="w-4 h-4 rounded-full border border-slate-300" />
-                        )}
-                      </div>
-                    </label>
+                    </div>
 
                   </div>
 
