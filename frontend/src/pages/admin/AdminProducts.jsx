@@ -195,6 +195,11 @@ function SortableProductCard({
           </div>
 
           <div className="flex items-center gap-2 text-xs text-gray-500 mt-1 flex-wrap">
+            {product.sku && (
+              <span className="bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded font-mono text-[11px] font-semibold">
+                Арт.: {product.sku}
+              </span>
+            )}
             {product.dimensions_mm && (
               <span className="bg-gray-100 text-gray-700 px-1.5 py-0.5 rounded font-mono text-[11px]">
                 {product.dimensions_mm}
@@ -252,7 +257,7 @@ function SortableProductCard({
    МОДАЛ ТОВАРА
    ══════════════════════════════════════════════════════════════ */
 const EMPTY_PRODUCT = {
-  name: '', slug: '', price: '', description: '',
+  name: '', slug: '', sku: '', price: '', description: '',
   image_url: '', images: [], in_stock: true, category_id: '',
   dimensions_mm: '', material_specs: '', min_order_qty: 1, is_custom_design: false,
   price_tiers: [],
@@ -262,6 +267,7 @@ function ProductModal({ product, categories, onClose, onSaved }) {
   const [form,    setForm]    = useState(product ? {
     name:             product.name,
     slug:             product.slug,
+    sku:              product.sku ?? '',
     price:            String(product.price ?? ''),
     description:      product.description ?? '',
     image_url:        product.image_url ?? '',
@@ -307,6 +313,7 @@ function ProductModal({ product, categories, onClose, onSaved }) {
 
       const payload = {
         ...form,
+        sku:              form.sku ? form.sku.trim() : null,
         price:            parseFloat(form.price),
         category_id:      form.category_id ? parseInt(form.category_id) : null,
         image_url:        form.image_url   || null,
@@ -360,13 +367,23 @@ function ProductModal({ product, categories, onClose, onSaved }) {
             placeholder="Короб самосборный 220×165×100 Т-23 ТИП Д" />
         </div>
 
-        {/* Slug */}
-        <div className="admin-field">
-          <label className="admin-label">Slug (URL) *</label>
-          <input className="admin-input font-mono text-sm" required
-            value={form.slug} onChange={e => setForm(f => ({ ...f, slug: e.target.value }))}
-            placeholder="korob-samosbornyj-220-165-100" />
-          <p className="text-xs text-gray-400 mt-1">Только латиница, цифры и дефис</p>
+        {/* Slug и Артикул */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="admin-field">
+            <label className="admin-label">Slug (URL) *</label>
+            <input className="admin-input font-mono text-sm" required
+              value={form.slug} onChange={e => setForm(f => ({ ...f, slug: e.target.value }))}
+              placeholder="korob-samosbornyj-220-165-100" />
+            <p className="text-xs text-gray-400 mt-1">Только латиница, цифры и дефис</p>
+          </div>
+
+          <div className="admin-field">
+            <label className="admin-label">Артикул</label>
+            <input className="admin-input font-mono text-sm"
+              value={form.sku} onChange={e => setForm(f => ({ ...f, sku: e.target.value }))}
+              placeholder="НП-001" />
+            <p className="text-xs text-gray-400 mt-1">Внутренний артикул / код товара</p>
+          </div>
         </div>
 
         {/* Специфика упаковки: Размеры и Материал */}

@@ -256,11 +256,18 @@ export default function ProductPage() {
           <div className="lg:col-span-6 space-y-6">
 
             <div>
-              {product.category && (
-                <span className="text-xs font-bold uppercase tracking-wider text-[#926435] bg-[#FAF5EF] px-2.5 py-1 rounded-md border border-[#E8D8C5] inline-block mb-3">
-                  {product.category.name}
-                </span>
-              )}
+              <div className="flex items-center flex-wrap gap-2.5 mb-3">
+                {product.category && (
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#926435] bg-[#FAF5EF] px-2.5 py-1 rounded-md border border-[#E8D8C5] inline-block">
+                    {product.category.name}
+                  </span>
+                )}
+                {product.sku && (
+                  <span className="text-xs font-mono font-semibold text-slate-500 bg-white px-2.5 py-1 rounded-md border border-slate-200 inline-block">
+                    Артикул: {product.sku}
+                  </span>
+                )}
+              </div>
               <h1 className="font-heading font-black text-2xl sm:text-3xl lg:text-4xl text-[#162330] leading-tight mb-3">
                 {product.name}
               </h1>
@@ -368,6 +375,12 @@ export default function ProductPage() {
                 Технические характеристики
               </h3>
               <dl className="divide-y divide-slate-100 text-xs">
+                {product.sku && (
+                  <div className="py-2.5 flex justify-between">
+                    <dt className="text-slate-500">Артикул:</dt>
+                    <dd className="font-bold font-mono text-[#162330]">{product.sku}</dd>
+                  </div>
+                )}
                 {product.dimensions_mm && (
                   <div className="py-2.5 flex justify-between">
                     <dt className="text-slate-500">Габариты / Размеры:</dt>

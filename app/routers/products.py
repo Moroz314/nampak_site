@@ -66,6 +66,7 @@ async def get_products(
             term = f"%{v}%"
             conditions.extend([
                 Product.name.ilike(term),
+                Product.sku.ilike(term),
                 Product.description.ilike(term),
                 Product.dimensions_mm.ilike(term),
                 Product.material_specs.ilike(term),

@@ -173,6 +173,12 @@ async def lifespan(app: FastAPI):
                 await conn.execute(
                     sa.text("ALTER TABLE products ADD COLUMN IF NOT EXISTS price_tiers JSONB DEFAULT '[]'::jsonb;")
                 )
+                await conn.execute(
+                    sa.text("ALTER TABLE products ADD COLUMN IF NOT EXISTS sku VARCHAR(128);")
+                )
+                await conn.execute(
+                    sa.text("CREATE INDEX IF NOT EXISTS ix_products_sku ON products (sku);")
+                )
                 # ── НАМПАК: новые поля заказов (B2B и личный кабинет) ────────────
                 await conn.execute(
                     sa.text("ALTER TABLE orders ADD COLUMN IF NOT EXISTS user_id INTEGER REFERENCES users(id) ON DELETE SET NULL;")

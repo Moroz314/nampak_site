@@ -45,6 +45,7 @@ class PriceTier(BaseModel):
 class ProductBase(BaseModel):
     name:        str         = Field(..., min_length=1, max_length=256)
     slug:        str         = Field(..., min_length=1, max_length=256, pattern=r"^[a-z0-9-]+$")
+    sku:         str | None  = Field(default=None, max_length=128, description="Артикул товара")
     price:       Decimal     = Field(..., ge=0, decimal_places=2)
     description: str | None  = Field(default=None)
     image_url:   str | None  = Field(default=None)
@@ -67,6 +68,7 @@ class ProductCreate(ProductBase):
 class ProductUpdate(BaseModel):
     name:        str | None     = Field(default=None, min_length=1, max_length=256)
     slug:        str | None     = Field(default=None, min_length=1, max_length=256, pattern=r"^[a-z0-9-]+$")
+    sku:         str | None     = Field(default=None, max_length=128)
     price:       Decimal | None = Field(default=None, ge=0, decimal_places=2)
     description: str | None     = Field(default=None)
     image_url:   str | None     = Field(default=None)
@@ -195,6 +197,7 @@ class CartItemRead(BaseModel):
     product_id:     int
     quantity:       int
     name:           str
+    sku:            str | None = None
     price:          Decimal
     image_url:      str | None
     subtotal:       Decimal

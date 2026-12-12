@@ -53,6 +53,7 @@ class Product(Base):
     id:          Mapped[int]          = mapped_column(sa.Integer, primary_key=True, index=True)
     name:        Mapped[str]          = mapped_column(sa.String(256), nullable=False)
     slug:        Mapped[str]          = mapped_column(sa.String(256), nullable=False, unique=True, index=True)
+    sku:         Mapped[str | None]   = mapped_column(sa.String(128), nullable=True, index=True)
     price:       Mapped[Decimal]      = mapped_column(sa.Numeric(10, 2), nullable=False)
     description: Mapped[str | None]   = mapped_column(sa.Text, nullable=True)
     image_url:   Mapped[str | None]   = mapped_column(sa.String(512), nullable=True)

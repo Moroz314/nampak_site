@@ -45,7 +45,21 @@ function getCategoryIcon(name = '') {
   if (n.includes('курьер')) return '✉️'
   if (n.includes('бопп')) return '🛍️'
   if (n.includes('зип') || n.includes('zip')) return '🔒'
+  if (n.includes('индивидуальн') || n.includes('запрос')) return '📝'
   return '📦'
+}
+
+function isCustomInquiryCategory(cat) {
+  if (!cat) return false
+  const name = (cat.name || '').trim().toLowerCase()
+  const slug = (cat.slug || '').trim().toLowerCase()
+  return (
+    name.includes('индивидуальный запрос') ||
+    slug === 'individualnyj-zapros' ||
+    slug === 'individualnyi-zapros' ||
+    slug === 'individual-request' ||
+    slug === 'individual-inquiry'
+  )
 }
 
 /* ══════════════════════════════════════════════════════════════
@@ -279,6 +293,21 @@ export default function Catalog({ showHero = false }) {
                 </button>
 
                 {categories.map((cat) => {
+                  if (isCustomInquiryCategory(cat)) {
+                    return (
+                      <Link
+                        key={cat.id}
+                        to="/contacts"
+                        className="w-full group flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-heading font-semibold transition-all cursor-pointer text-left text-slate-700 hover:bg-slate-50 hover:text-slate-900"
+                      >
+                        <span className="flex items-center gap-2.5 min-w-0 flex-1 mr-2">
+                          <span className="text-sm flex-shrink-0">{getCategoryIcon(cat.name)}</span>
+                          <span className="truncate" title={cat.name}>{cat.name}</span>
+                        </span>
+                        <ChevronRightIcon className="text-slate-300 group-hover:text-slate-500" />
+                      </Link>
+                    )
+                  }
                   const isActive = activeCategory === cat.id
                   return (
                     <button
@@ -360,19 +389,30 @@ export default function Catalog({ showHero = false }) {
                 <span>Все товары</span>
               </button>
               {categories.map((cat) => (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => handleCategorySelect(cat.id)}
-                  className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-heading font-semibold whitespace-nowrap border transition-all active:scale-95 shadow-2xs flex-shrink-0 ${
-                    activeCategory === cat.id
-                      ? 'bg-[#162330] text-white border-[#162330] shadow-sm'
-                      : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300'
-                  }`}
-                >
-                  <span>{getCategoryIcon(cat.name)}</span>
-                  <span>{cat.name}</span>
-                </button>
+                isCustomInquiryCategory(cat) ? (
+                  <Link
+                    key={cat.id}
+                    to="/contacts"
+                    className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-heading font-semibold whitespace-nowrap border transition-all active:scale-95 shadow-2xs flex-shrink-0 bg-white border-slate-200 text-slate-700 hover:border-slate-300"
+                  >
+                    <span>{getCategoryIcon(cat.name)}</span>
+                    <span>{cat.name}</span>
+                  </Link>
+                ) : (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => handleCategorySelect(cat.id)}
+                    className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-heading font-semibold whitespace-nowrap border transition-all active:scale-95 shadow-2xs flex-shrink-0 ${
+                      activeCategory === cat.id
+                        ? 'bg-[#162330] text-white border-[#162330] shadow-sm'
+                        : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300'
+                    }`}
+                  >
+                    <span>{getCategoryIcon(cat.name)}</span>
+                    <span>{cat.name}</span>
+                  </button>
+                )
               ))}
             </div>
 

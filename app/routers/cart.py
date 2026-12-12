@@ -116,6 +116,7 @@ async def _build_cart(session_id: str, redis, db: AsyncSession, cart_key: str | 
             product_id=pid,
             quantity=qty,
             name=product.name,
+            sku=getattr(product, "sku", None),
             price=unit_price,
             image_url=product.image_url,
             subtotal=subtotal,

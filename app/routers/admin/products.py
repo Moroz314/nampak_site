@@ -54,7 +54,11 @@ async def list_products(
         q = q.where(Product.in_stock == in_stock)
     if search and search.strip():
         term = f"%{search.strip()}%"
-        q = q.where(Product.name.ilike(term) | Product.description.ilike(term))
+        q = q.where(
+            Product.name.ilike(term)
+            | Product.sku.ilike(term)
+            | Product.description.ilike(term)
+        )
     result = await db.execute(q)
     return result.scalars().all()
 

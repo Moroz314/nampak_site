@@ -127,11 +127,20 @@ export default function ProductCard({ product }) {
       {/* ── Контент ───────────────────────────────────────────── */}
       <div className="flex flex-col flex-1 p-4 sm:p-5 gap-2.5 sm:gap-3">
         
-        {/* Категория */}
-        {product.category && (
-          <span className="text-[10px] sm:text-[11px] font-semibold text-[#926435] uppercase tracking-wider">
-            {product.category.name}
-          </span>
+        {/* Категория и артикул */}
+        {(product.category || product.sku) && (
+          <div className="flex items-center justify-between gap-2 flex-wrap">
+            {product.category && (
+              <span className="text-[10px] sm:text-[11px] font-semibold text-[#926435] uppercase tracking-wider">
+                {product.category.name}
+              </span>
+            )}
+            {product.sku && (
+              <span className="text-[10px] sm:text-[11px] font-mono text-slate-400">
+                Арт.: {product.sku}
+              </span>
+            )}
+          </div>
         )}
 
         {/* Название товара */}

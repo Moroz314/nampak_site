@@ -112,6 +112,11 @@ function CartItem({ item }) {
             
             {/* Спецификация упаковки */}
             <div className="flex flex-wrap items-center gap-1.5 mt-1 text-[11px] text-slate-500">
+              {item.sku && (
+                <span className="bg-slate-100 px-1.5 py-0.5 rounded text-slate-600 font-mono">
+                  Арт.: {item.sku}
+                </span>
+              )}
               {item.dimensions_mm && (
                 <span className="bg-slate-100 px-1.5 py-0.5 rounded text-slate-700 font-medium">
                   {item.dimensions_mm}
